@@ -21,6 +21,10 @@
     --fw-bold: 600;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 picture, image {
     display: block;
     max-width: 100%;

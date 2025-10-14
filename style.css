@@ -1,0 +1,132 @@
+:root {
+    font-size: 16px;
+
+    --clr-gray-00: hsl(0 0% 0% / 100%);
+    --clr-gray-10: hsl(0 0% 10% / 100%);
+    --clr-gray-20: hsl(0 0% 20% / 100%);
+    --clr-gray-30: hsl(0 0% 30% / 100%);
+    --clr-gray-80: hsl(0 0% 82% / 100%);
+    --clr-gray-90: hsl(0 0% 93% / 100%);
+    --clr-gray-95: hsl(0 0% 98% / 100%);
+
+    --clr-yellow-40: hsl(50 100% 40% / 100%);
+
+    --ff-main: "Noto Sans", sans-serif;
+    --ff-alt: "Inter", sans-serif;
+
+    --fs-small: 0.9rem;
+    --fs-regular: 1rem;
+
+    --fw-regular: 400;
+    --fw-bold: 600;
+}
+
+picture, image {
+    display: block;
+    max-width: 100%;
+}
+
+body {
+    --nav-padding: 3.5rem;
+    font-family: var(--ff-alt);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
+    line-height: 1.3;
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding-top: var(--nav-padding);
+}
+
+section {
+    --fs-title: 1.8rem;
+    scroll-margin-top: var(--nav-padding);
+
+    height: 85vh;
+}
+
+.section-container {
+    width: min(100vw - 2rem, 800px);
+    margin-inline: auto;
+
+    outline: 1px solid limegreen;
+}
+
+.section-title {
+    font-size: var(--fs-title);
+}
+
+.page-header {
+    background-color: var(--clr-gray-10);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 0.6rem 0 0.95rem;
+}
+
+.page-header ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    width: fit-content;
+    margin-inline: auto;
+
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.page-header a {
+    --clr-nav-link: var(--clr-gray-80);
+    --clr-nav-hover: var(--clr-yellow-40);
+    color: var(--clr-nav-link);
+    text-decoration: none;
+    position: relative;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+}
+
+.page-header a:after {
+    content: "";
+    position: absolute;
+    top: calc(50% + 0.7rem);
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background-color: var(--clr-nav-link);
+}
+
+.page-header a:hover {
+    color: var(--clr-nav-hover);
+}
+
+.page-header a:hover:after {
+    background-color: var(--clr-nav-hover);
+}
+
+.page-footer {
+    font-size: var(--fs-small);
+    background-color: var(--clr-gray-80);
+    color: var(--clr-gray-30);
+    padding: 1rem 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.page-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    gap: 1.2rem;
+}

@@ -16,6 +16,8 @@
 
     --fs-small: 0.9rem;
     --fs-regular: 1rem;
+    --fs-subtitle: 1.3rem;
+    --fs-title: 1.8rem;
 
     --fw-regular: 400;
     --fw-bold: 600;
@@ -46,24 +48,6 @@ body {
 main {
     flex: 1;
     padding-top: var(--nav-padding);
-}
-
-section {
-    --fs-title: 1.8rem;
-    scroll-margin-top: var(--nav-padding);
-
-    height: 85vh;
-}
-
-.section-container {
-    width: min(100vw - 2rem, 800px);
-    margin-inline: auto;
-
-    outline: 1px solid limegreen;
-}
-
-.section-title {
-    font-size: var(--fs-title);
 }
 
 .page-header {
@@ -133,4 +117,80 @@ section {
 
     display: flex;
     gap: 1.2rem;
+}
+
+section {
+    scroll-margin-top: var(--nav-padding);
+    height: 85vh;
+}
+
+.section-container {
+    --card-w: 380px;
+
+    width: calc(3 * var(--card-w));
+    margin-inline: auto;
+
+    outline: 1px solid limegreen;
+}
+
+.section-title {
+    font-size: var(--fs-title);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: var(--fs-subtitle);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle:before {
+    content: "-";
+    padding-right: 8px;
+    padding-left: 4px;
+}
+
+.projects {
+    padding: 0 1rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.project {
+    max-width: var(--card-w);
+}
+
+.project__img {
+    width: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.project__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #4a4a4a;
+    position: relative;
+    display: block;
+    width: fit-content;
+    margin-bottom: 0.95rem;
+}
+
+.project__title:after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    background-color: #4a4a4a;
+    height: 3px;
+    width: 100%;
+}
+
+.project__title:hover { color: #77e; }
+.project__title:hover:after { background-color: #77e; }
+
+.project__description {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #666;
 }

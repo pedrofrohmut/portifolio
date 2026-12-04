@@ -21,6 +21,8 @@
 
     --fw-regular: 400;
     --fw-bold: 600;
+
+    --card-w: 270px;
 }
 
 html {
@@ -48,6 +50,11 @@ body {
 main {
     flex: 1;
     padding-top: var(--nav-padding);
+
+    width: min(100% - 2rem, calc((var(--card-w) * 3) + 4rem));
+    margin: 0 auto;
+
+    /* border: 1px dashed blue; */
 }
 
 .page-header {
@@ -121,16 +128,11 @@ main {
 
 section {
     scroll-margin-top: var(--nav-padding);
-    height: 85vh;
+    min-height: 85vh;
 }
 
 .section-container {
-    --card-w: 380px;
-
-    width: calc(3 * var(--card-w));
-    margin-inline: auto;
-
-    outline: 1px solid limegreen;
+    margin-bottom: 3rem;
 }
 
 .section-title {
@@ -150,14 +152,17 @@ section {
 }
 
 .projects {
-    padding: 0 1rem 1rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    width: fit-content;
+    margin-bottom: 2.5rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 2rem;
 }
 
 .project {
-    max-width: var(--card-w);
+    width: var(--card-w);
 }
 
 .project__img {
